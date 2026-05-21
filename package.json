@@ -1,0 +1,12 @@
+{
+  "name": "cs-p5-digital-academy-javascript-fundamentals",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "giacoF5",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
