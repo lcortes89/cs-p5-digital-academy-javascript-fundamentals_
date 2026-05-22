@@ -18,7 +18,7 @@ let x; // undefined
 let date = new Date(); // Instanciando
 
 // Arrays (matrices)
-let countriesList = [ 'spain', 'france', 'italy' ]; // i 0, i 1, i 2 - length = 3
+let countriesList = [ 'spain', 'france', 'italy']; // i 0, i 1, i 2 - length = 3
 let list = new Array();
 list.push('france');
 
