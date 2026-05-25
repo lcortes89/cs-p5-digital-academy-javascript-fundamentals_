@@ -7,7 +7,7 @@ function app() {
     
     name = 'Bulma';
     console.log(window);
-    window.alert();
+    // window.alert();
     
 }
 
