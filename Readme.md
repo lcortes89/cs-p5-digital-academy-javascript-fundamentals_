@@ -169,3 +169,159 @@ switch (valor) {
 
 ---
 
+**Fecha de la clase:** 25/05/2026
+
+## Bucles
+
+Los bucles permiten repetir un bloque de código múltiples veces.
+
+### for
+
+Bucle con contador:
+
+```javascript
+for (let index = 0; index < array.length; index++) {
+    console.log(array[index]);
+}
+```
+
+### for...in
+
+Itera sobre las propiedades de un objeto:
+
+```javascript
+for (const propiedad in objeto) {
+    console.log(propiedad + ': ' + objeto[propiedad]);
+}
+```
+
+### forEach
+
+Itera sobre elementos de un array con callback:
+
+```javascript
+array.forEach((elemento, index) => {
+    console.log(elemento + ' en posición ' + index);
+});
+```
+
+### while
+
+Bucle que se ejecuta mientras la condición sea verdadera:
+
+```javascript
+let contador = 0;
+while (contador < 10) {
+    contador++;
+    console.log(contador);
+}
+```
+
+### do...while
+
+Similar a while, pero se ejecuta al menos una vez:
+
+```javascript
+let posicion = 0;
+do {
+    posicion++;
+    console.log(posicion);
+} while (posicion < 5);
+```
+
+## Eventos en JavaScript
+
+Los eventos permiten que el código responda a las acciones del usuario, como clics, movimientos del ratón, etc.
+
+### Recuperar Elementos del DOM
+
+Para trabajar con eventos, primero necesitamos acceder a elementos del HTML:
+
+```javascript
+const dataTypes = document.getElementById('data-types');
+// o alternativa:
+const dataTypesQuery = document.querySelector('#data-types');
+
+console.log(dataTypes);
+dataTypes.textContent = 'Hello Events';
+```
+
+### Tipos de Manejo de Eventos
+
+#### 1. HTML Events
+
+Se definen eventos directamente en los atributos HTML:
+
+```html
+<button onclick="htmlCall()">Click me</button>
+```
+
+```javascript
+function htmlCall() {
+    console.log('llamando a una función desde el html');
+}
+```
+
+#### 2. JavaScript Properties
+
+Se asigna la función directamente a la propiedad del evento:
+
+```javascript
+const btnTwo = document.getElementById('btn-two');
+
+btnTwo.onclick = () => {
+    console.log('Utilizando propiedad onclick');
+}
+```
+
+#### 3. JavaScript Listeners (Recomendado)
+
+Usa `addEventListener` para un manejo más robusto:
+
+```javascript
+const btnThree = document.getElementById('btn-three');
+
+function callWithListener() {
+    console.log('Evento detectado');
+}
+
+btnThree.addEventListener('click', callWithListener);
+```
+
+### Event Object
+
+El navegador proporciona un objeto `event` con información del evento:
+
+```javascript
+const btnFour = document.getElementById('btn-four');
+
+btnFour.addEventListener('click', (event) => {
+    console.log(event.pageX);  // Posición X en la página
+    console.log(window);       // Acceso al objeto global window
+});
+```
+
+### Tipos de Eventos Comunes
+
+- **click**: Se dispara al hacer clic en un elemento
+- **mouseover**: Se dispara cuando el ratón entra en un elemento
+- **mouseout**: Se dispara cuando el ratón sale de un elemento
+
+### Ejemplo con Información del Evento
+
+```javascript
+const zone = document.getElementById('zone');
+
+zone.addEventListener('mouseover', (e) => {
+    console.log(`Eje X: ${e.clientX}. Eje Y: ${e.clientY}`);
+});
+```
+
+### Recomendaciones
+
+- **Usa `addEventListener`**: Es el método más flexible y permite múltiples listeners en el mismo elemento
+- **Acceso a información del evento**: El objeto `event` proporciona datos útiles como posición del ratón, teclas presionadas, etc.
+- **Evita inline HTML events**: Aunque funciona, es mejor separar JavaScript del HTML
+
+---
+
