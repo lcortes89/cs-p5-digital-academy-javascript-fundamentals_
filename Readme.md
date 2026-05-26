@@ -325,3 +325,93 @@ zone.addEventListener('mouseover', (e) => {
 
 ---
 
+**Fecha de la clase:** 26/05/2026
+
+## Asincronías en JavaScript
+
+Las asincronías permiten ejecutar operaciones que no bloquean el hilo principal, como llamadas a APIs o operaciones de I/O, mejorando la responsividad de las aplicaciones.
+
+### Conceptos Básicos
+
+#### Callbacks
+
+Funciones que se pasan como argumentos y se ejecutan después de completar una operación asíncrona.
+
+#### Promises
+
+Objetos que representan el resultado eventual de una operación asíncrona. Pueden estar en estado:
+- **Pending**: Operación en curso
+- **Fulfilled**: Operación completada exitosamente
+- **Rejected**: Operación fallida
+
+#### async/await
+
+Sintaxis moderna para trabajar con Promises de manera más legible.
+
+### Ejemplo con async/await y fetch
+
+```javascript
+const uri = "data.json";
+const catsUri = 'https://api.thecatapi.com/v1/images/search?limit=10';
+
+async function getData() {
+    try {
+        const response = await fetch(uri);
+        const data = await response.json();
+
+        console.log(data);
+        
+        // Iterar sobre los resultados
+        for (let index = 0; index < data.results.length; index++) {
+            console.log(data.results[index].title);
+        }
+
+        // Usar forEach para mostrar prioridades
+        data.results.forEach(element => {
+            console.log(element.priority);
+        });
+
+        console.log(response.status); // Código de estado HTTP
+    } catch (error) {
+        throw new Error("Algo pasó");
+    }
+}
+
+// Llamar a la función
+getData();
+```
+
+### Manejo de Errores
+
+Usa bloques `try/catch` para manejar errores en operaciones asíncronas:
+
+```javascript
+try {
+    // Código que puede fallar
+    const response = await fetch(uri);
+    if (!response.ok) {
+        throw new Error('Error en la respuesta');
+    }
+    const data = await response.json();
+} catch (error) {
+    console.error('Error:', error.message);
+}
+```
+
+### API Fetch
+
+`fetch()` es la API moderna para hacer peticiones HTTP:
+
+- Devuelve una Promise
+- Soporta métodos HTTP (GET, POST, PUT, DELETE)
+- Maneja automáticamente JSON y otros formatos
+
+### Recomendaciones
+
+- **Usa async/await**: Hace el código más legible que las Promises con .then()
+- **Siempre maneja errores**: Usa try/catch en funciones async
+- **Verifica el estado de respuesta**: Antes de procesar datos, verifica `response.ok`
+- **Considera loading states**: Muestra indicadores de carga durante operaciones asíncronas
+
+---
+
