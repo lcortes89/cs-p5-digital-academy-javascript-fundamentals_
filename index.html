@@ -1,24 +1,92 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Javascript</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1.5rem;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background: #c57bb9;
+        color: #1f2933;
+        }
+
+    main {
+        background: #ffffff;
+        padding: 3.125rem 3.75rem;
+        border-radius: 16px;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+        text-align: center;
+        max-width: 550px;
+        width: 90%;
+        }
+
+    h1 {
+      font-size: 1.5rem;
+      margin: 0 0 0.5rem;
+      color: #111827;
+    }
+
+    p {
+      color: #6b7280;
+      margin: 0 0 1.75rem;
+      font-size: 0.95rem;
+    }
+
+    button {
+      background: #4f46e5;
+      color: #fff;
+      border: none;
+      padding: 0.85rem 2rem;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    button:hover {
+      background: #4338ca;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    #resultado {
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      color: #374151;
+      min-height: 1.2rem;
+    }
+
+    .page-title {
+        color: #080808;
+        font-size: 1.75rem;
+        margin: 0;
+        text-align: center;
+        }
+  </style>
 </head>
 <body>
-    
-    <div id="data-types"></div>
+  <h1 class="page-title">Kata DNI - Calculadora de letra del DNI</h1>
+  <main>
+    <p>Calcula la letra correspondiente a tu DNI (módulo 23).</p>
+    <button id="btn-iniciar">Iniciar</button>
+    <div id="resultado"></div>
+  </main>
 
-    <div id="events" class="events">
-        <button id="btn-one" onclick="htmlCall()">Button 1</button>
-        <button id="btn-two">Button 2</button>
-        <button id="btn-three">Button 3</button>
-        <button id="btn-four">Button 4</button>
-    </div>
-
-    <div id="zone" class="zone" style="width: 500px; height: 500px; background-color: brown; margin: 20px auto"></div>
-
-    <script type="module" src="./main.js"></script>
-    <script src="./src/js/events.js"></script>
+  <script src="src/js/dni/dni.js"></script>
+  <script src="src/js/dni/app.js"></script>
 </body>
 </html>
